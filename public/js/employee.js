@@ -96,18 +96,14 @@ async function tampilBeranda(pesanAwal) {
   const data = await api('/api/karyawan/saya');
   const terbuka = data.absenTerbuka;
   layar.innerHTML = `
-    <header class="cap">
-      <div>
-        <div class="cap-nama">HA<span>DIR</span></div>
-        <div class="garis"></div>
-      </div>
-      <div class="mini">${esc(data.karyawan.businessName)}${data.admin ? ' · <a class="tautan-halus" href="/admin">Admin</a>' : ''}</div>
+    <header class="kepala-sederhana">
+      <h1 class="kepala-nama">${esc(data.karyawan.name)}</h1>
+      <a class="kembali-kamera" href="/"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>Kamera</a>
     </header>
     <div class="jam" id="jam">${esc(jam())}</div>
     <p class="tanggal">${esc(tanggalPanjang())}</p>
     <section class="kartu">
-      <div class="mini">${esc(sapaan())}</div>
-      <h1 style="margin:4px 0 8px">${esc(data.karyawan.name)}</h1>
+      <div class="mini">${esc(sapaan())} · ${esc(data.karyawan.businessName)}${data.admin ? ' · <a href="/admin">Admin</a>' : ''}</div>
       <p>${terbuka ? `Sudah masuk pukul ${esc(jamPendek(terbuka.clockInAt))} di ${esc(terbuka.locationName)}.` : 'Belum absen masuk hari ini.'}</p>
       <p class="mini">${data.karyawan.shiftStart ? `Jadwal masuk ${esc(data.karyawan.shiftStart)} · toleransi ${esc(data.karyawan.graceMinutes)} menit` : 'Tidak ada jam masuk tetap.'}</p>
       <p class="mini">Wajah tersimpan: ${esc(data.karyawan.faceSampleCount)} foto. ${data.karyawan.faceSampleCount < 1 ? 'Minta admin mengambil foto depan.' : ''}</p>

@@ -37,6 +37,36 @@ a { color: var(--blue); }
   padding: calc(12px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
 }
 .cap { display: flex; justify-content: space-between; align-items: center; }
+.kepala-sederhana {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+}
+.kepala-nama {
+  margin: 0;
+  min-width: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kembali-kamera {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: var(--blue);
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 500;
+}
+.kembali-kamera svg { display: block; }
 .cap-nama { font-weight: 600; font-size: 17px; letter-spacing: -0.2px; }
 .cap-nama span { color: inherit; }
 .garis { display: none; }
